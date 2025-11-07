@@ -1,10 +1,10 @@
-FROM openjdk:17-jdk
+FROM maven:3.9-eclipse-temurin-17 AS build
 
 # Step 2: Set the working directory inside the container
 WORKDIR /app
 
 # Step 3: Copy the Spring Boot JAR file into the container
-COPY target/async-api-0.0.1-SNAPSHOT.jar /app/my-spring-boot-app.jar
+COPY target/async-api-0.0.1-SNAPSHOT.jar /app/async-api-0.0.1-SNAPSHOT.jar
 
 # Step 4: Expose the port your application runs on
 EXPOSE 8080
